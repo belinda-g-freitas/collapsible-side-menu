@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart' show Divider, EdgeInsetsGeometry, TextAlign, TextStyle, Widget;
 
 import '../../utils/types.dart';
@@ -39,18 +38,16 @@ sealed class SideMenuItem {
   // static int _counter = 0;
   // static int _nextId() => _counter++;
 
-  // @protected
+  // @internal
   // int get rawId => _id; // exposed internally so subclasses can pass it through copyWith
 }
 
-class TitleData extends SideMenuItem {
-  const TitleData({required this.title, this.titleStyle, this.textAlign, this.padding});
-
-  final String title;
-  final TextStyle? titleStyle;
-  final TextAlign? textAlign;
-  final EdgeInsetsGeometry? padding;
-
+class const TitleData({
+  required final String title,
+  final TextStyle? titleStyle,
+  final TextAlign? textAlign,
+  final EdgeInsetsGeometry? padding,
+}) extends SideMenuItem {
   // TitleData copyWith({String? title, TextStyle? titleStyle, TextAlign? textAlign, EdgeInsetsGeometry? padding}) {
   //   return TitleData(
   //     title: title ?? this.title,
@@ -61,69 +58,42 @@ class TitleData extends SideMenuItem {
   // }
 }
 
-class DividerData extends SideMenuItem {
-  const DividerData({this.divider = const Divider(), this.padding});
+class const DividerData({final Widget divider = const Divider(), final EdgeInsetsGeometry? padding}) extends SideMenuItem;
 
-  final Widget divider;
-  final EdgeInsetsGeometry? padding;
-}
-
-class TileData extends SideMenuItem with _BaseSideMenuData {
-  const TileData({
-    required this.title,
-    this.leading,
-    this.selectedLeading,
-    this.trailing,
-    this.style,
-    this.subTiles = const [],
-    this.badgeBuilder,
-    this.onTap,
-    this.hasSelectedIndicator = true,
-    // this.initiallyExpanded = false,
-    this.tooltip,
-  });
-
-  /// Should tile show a selection indicator
-  ///
-  /// Defaults to [true]
-  final bool hasSelectedIndicator;
-
-  /// Tile style
-  final MenuTileStyle? style;
-
-  /// Tile subtiles
-  final List<SubTileData> subTiles;
-
-  /// To override the default tooltip (which is [title]) when menu is collapsed
-  final String? tooltip;
-
-  /// Should tile with subtiles be expanded by default
-  // final bool initiallyExpanded;
-
+class const TileData({
   /// Tile title
-  @override
-  final String title;
+  @override required final title,
 
   /// Leading widget to show before title
-  @override
-  final Widget? leading;
+  @override final leading,
 
   /// Leading widget to show when tile is selected
-  @override
-  final Widget? selectedLeading;
+  @override final selectedLeading,
 
   /// Trailing widget to show after title
-  @override
-  final Widget? trailing;
+  @override final trailing,
+
+  /// Tile style
+  final MenuTileStyle? style,
+
+  /// Tile subtiles
+  final List<SubTileData> subTiles = const [],
 
   /// Use it to show your custom badge
-  @override
-  final TileBadgeBuilder? badgeBuilder;
+  @override final badgeBuilder,
 
   /// Action when user taps the tile
-  @override
-  final VoidCallback? onTap;
+  @override final onTap,
 
+  /// Should tile show a selection indicator
+  final bool hasSelectedIndicator = true,
+
+  /// Override the default tooltip (which is [title])
+  final String? tooltip,
+
+  /// Should tile with subtiles be expanded by default
+  // final bool initiallyExpanded = false,
+}) extends SideMenuItem with _BaseSideMenuData {
   TileData resolveWith([MenuTileStyle? style]) {
     return TileData(
       title: title,
@@ -186,57 +156,34 @@ class TileData extends SideMenuItem with _BaseSideMenuData {
   }
 
   @override
-  int get hashCode {
-    return hasSelectedIndicator.hashCode ^
-        style.hashCode ^
-        subTiles.hashCode ^
-        tooltip.hashCode ^
-        // initiallyExpanded.hashCode ^
-        title.hashCode ^
-        leading.hashCode ^
-        selectedLeading.hashCode ^
-        trailing.hashCode ^
-        badgeBuilder.hashCode ^
-        onTap.hashCode;
-  }
+  int get hashCode => Object.hash(
+    hasSelectedIndicator,
+    style,
+    Object.hashAll(subTiles),
+    tooltip,
+    // initiallyExpanded,
+    title,
+    leading,
+    selectedLeading,
+    trailing,
+    badgeBuilder,
+    onTap,
+  );
 }
 
-/// Can only be called from [TileData.subTiles]
+/// Must only be called from [TileData.subTiles]
 ///
 /// Will be ignored if called directly inside [CollapsibleSideMenu.items]
-class SubTileData extends SideMenuItem with _BaseSideMenuData {
-  final List<SubTileData> subTiles;
-  final SubMenuTileStyle? style;
-
-  @override
-  final String title;
-
-  @override
-  final Widget? leading;
-
-  @override
-  final Widget? selectedLeading;
-
-  @override
-  final Widget? trailing;
-
-  @override
-  final TileBadgeBuilder? badgeBuilder;
-
-  @override
-  VoidCallback? onTap;
-
-  SubTileData({
-    required this.title,
-    this.leading,
-    this.selectedLeading,
-    this.trailing,
-    this.style,
-    this.subTiles = const [],
-    this.badgeBuilder,
-    this.onTap,
-  });
-
+class const SubTileData({
+  @override required final title,
+  @override final leading,
+  @override final selectedLeading,
+  @override final trailing,
+  @override final badgeBuilder,
+  @override final onTap,
+  final List<SubTileData> subTiles = const [],
+  final SubMenuTileStyle? style,
+}) extends SideMenuItem with _BaseSideMenuData {
   SubTileData resolveWith([SubMenuTileStyle? style]) {
     return SubTileData(
       title: title,
@@ -287,14 +234,6 @@ class SubTileData extends SideMenuItem with _BaseSideMenuData {
   }
 
   @override
-  int get hashCode {
-    return subTiles.hashCode ^
-        style.hashCode ^
-        title.hashCode ^
-        leading.hashCode ^
-        selectedLeading.hashCode ^
-        trailing.hashCode ^
-        badgeBuilder.hashCode ^
-        onTap.hashCode;
-  }
+  int get hashCode =>
+      Object.hash(Object.hashAll(subTiles), style, title, leading, selectedLeading, trailing, badgeBuilder, onTap);
 }

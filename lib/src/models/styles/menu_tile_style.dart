@@ -4,38 +4,35 @@ import '../../utils/menu_constants.dart';
 import 'base_tile_style.dart';
 import 'sub_menu_tile_style.dart';
 
-class MenuTileStyle extends BaseTileStyle {
-  final double subTileHeight;
-  final Size selectedIndicatorSize;
-  final SubMenuTileStyle? subTileStyle;
-
-  MenuTileStyle({
-    super.titleStyle,
-    super.selectedTitleStyle,
-    super.color,
-    super.selectedColor,
-    super.hoverColor,
-    super.backgroundColor = MenuConstants.transparent,
-    super.selectedBackgroundColor,
-    super.borderRadius = MenuConstants.borderRadius,
-    super.decoration,
-    super.selectedDecoration,
-    super.selectedIndicator,
-    this.selectedIndicatorSize = MenuConstants.selectedIndicatorSize,
-    super.selectedBorderWidth,
-    super.padding = EdgeInsetsGeometry.zero,
-    super.margin = MenuConstants.tileMargin,
-    this.subTileStyle,
-    super.tileHeight = MenuConstants.tileHeight,
-    this.subTileHeight = MenuConstants.subTileHeight,
-    super.horizontalSpacing = MenuConstants.horizontalSpacing,
-    super.leadingIconSize,
-    super.trailingIconSize,
-  }) : assert(padding.isNonNegative),
-       assert(margin.isNonNegative),
-       assert(decoration == null || decoration.debugAssertIsValid()),
-       assert(selectedDecoration == null || selectedDecoration.debugAssertIsValid()),
-       assert(selectedIndicator == null || selectedIndicator.debugAssertIsValid());
+class MenuTileStyle({
+  super.titleStyle,
+  super.selectedTitleStyle,
+  super.color,
+  super.selectedColor,
+  super.hoverColor,
+  super.backgroundColor = MenuConstants.transparent,
+  super.selectedBackgroundColor,
+  super.borderRadius = MenuConstants.borderRadius,
+  super.decoration,
+  super.selectedDecoration,
+  super.selectedIndicator,
+  final Size selectedIndicatorSize = MenuConstants.selectedIndicatorSize,
+  super.selectedBorderWidth,
+  super.padding = EdgeInsetsGeometry.zero,
+  super.margin = MenuConstants.tileMargin,
+  final SubMenuTileStyle? subTileStyle,
+  super.tileHeight = MenuConstants.tileHeight,
+  final double subTileHeight = MenuConstants.subTileHeight,
+  super.horizontalSpacing = MenuConstants.horizontalSpacing,
+  super.leadingIconSize,
+  super.trailingIconSize,
+}) extends BaseTileStyle {
+  this
+    : assert(padding.isNonNegative),
+      assert(margin.isNonNegative),
+      assert(decoration == null || decoration.debugAssertIsValid()),
+      assert(selectedDecoration == null || selectedDecoration.debugAssertIsValid()),
+      assert(selectedIndicator == null || selectedIndicator.debugAssertIsValid());
 
   /// Uses values from this style if default are null
   MenuTileStyle resolveWith(MenuTileStyle? style) {
@@ -95,26 +92,28 @@ class MenuTileStyle extends BaseTileStyle {
 
   @override
   int get hashCode {
-    return titleStyle.hashCode ^
-        selectedTitleStyle.hashCode ^
-        color.hashCode ^
-        selectedColor.hashCode ^
-        hoverColor.hashCode ^
-        backgroundColor.hashCode ^
-        selectedBackgroundColor.hashCode ^
-        borderRadius.hashCode ^
-        tileHeight.hashCode ^
-        subTileHeight.hashCode ^
-        decoration.hashCode ^
-        selectedDecoration.hashCode ^
-        selectedIndicator.hashCode ^
-        padding.hashCode ^
-        margin.hashCode ^
-        subTileStyle.hashCode ^
-        horizontalSpacing.hashCode ^
-        leadingIconSize.hashCode ^
-        trailingIconSize.hashCode ^
-        selectedBorderWidth.hashCode ^
-        selectedIndicatorSize.hashCode;
+    return Object.hashAll([
+      titleStyle,
+      selectedTitleStyle,
+      color,
+      selectedColor,
+      hoverColor,
+      backgroundColor,
+      selectedBackgroundColor,
+      borderRadius,
+      tileHeight,
+      subTileHeight,
+      decoration,
+      selectedDecoration,
+      selectedIndicator,
+      padding,
+      margin,
+      subTileStyle,
+      horizontalSpacing,
+      leadingIconSize,
+      trailingIconSize,
+      selectedBorderWidth,
+      selectedIndicatorSize,
+    ]);
   }
 }

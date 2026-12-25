@@ -4,31 +4,30 @@ import '../../utils/menu_constants.dart';
 import 'base_tile_style.dart';
 import 'menu_tile_style.dart';
 
-class SubMenuTileStyle extends BaseTileStyle {
-  final SubMenuTileStyle? defaultSubTilesStyle;
-
-  SubMenuTileStyle({
-    super.titleStyle,
-    super.selectedTitleStyle,
-    super.color,
-    super.selectedColor,
-    super.hoverColor,
-    super.backgroundColor = MenuConstants.transparent,
-    super.selectedBackgroundColor,
-    super.borderRadius = MenuConstants.borderRadius,
-    super.decoration,
-    super.selectedDecoration,
-    super.padding = EdgeInsetsGeometry.zero,
-    super.margin = MenuConstants.tileMargin,
-    super.horizontalSpacing = MenuConstants.horizontalSpacing,
-    this.defaultSubTilesStyle,
-    super.tileHeight = MenuConstants.subTileHeight,
-    super.leadingIconSize,
-    super.trailingIconSize,
-  }) : assert(padding.isNonNegative),
-       assert(margin.isNonNegative),
-       assert(decoration == null || decoration.debugAssertIsValid()),
-       assert(selectedDecoration == null || selectedDecoration.debugAssertIsValid());
+class SubMenuTileStyle({
+  super.titleStyle,
+  super.selectedTitleStyle,
+  super.color,
+  super.selectedColor,
+  super.hoverColor,
+  super.backgroundColor = MenuConstants.transparent,
+  super.selectedBackgroundColor,
+  super.borderRadius = MenuConstants.borderRadius,
+  super.decoration,
+  super.selectedDecoration,
+  super.padding = EdgeInsetsGeometry.zero,
+  super.margin = MenuConstants.tileMargin,
+  super.horizontalSpacing = MenuConstants.horizontalSpacing,
+  final SubMenuTileStyle? defaultSubTilesStyle,
+  super.tileHeight = MenuConstants.subTileHeight,
+  super.leadingIconSize,
+  super.trailingIconSize,
+}) extends BaseTileStyle {
+  this
+    : assert(padding.isNonNegative),
+      assert(margin.isNonNegative),
+      assert(decoration == null || decoration.debugAssertIsValid()),
+      assert(selectedDecoration == null || selectedDecoration.debugAssertIsValid());
 
   /// Uses values from this style if default are null
   SubMenuTileStyle resolveWith([SubMenuTileStyle? style]) {
@@ -102,21 +101,23 @@ class SubMenuTileStyle extends BaseTileStyle {
 
   @override
   int get hashCode {
-    return titleStyle.hashCode ^
-        selectedTitleStyle.hashCode ^
-        color.hashCode ^
-        selectedColor.hashCode ^
-        hoverColor.hashCode ^
-        backgroundColor.hashCode ^
-        selectedBackgroundColor.hashCode ^
-        borderRadius.hashCode ^
-        tileHeight.hashCode ^
-        decoration.hashCode ^
-        selectedDecoration.hashCode ^
-        selectedIndicator.hashCode ^
-        padding.hashCode ^
-        margin.hashCode ^
-        defaultSubTilesStyle.hashCode ^
-        horizontalSpacing.hashCode;
+    return Object.hash(
+      titleStyle,
+      selectedTitleStyle,
+      color,
+      selectedColor,
+      hoverColor,
+      backgroundColor,
+      selectedBackgroundColor,
+      borderRadius,
+      tileHeight,
+      decoration,
+      selectedDecoration,
+      selectedIndicator,
+      padding,
+      margin,
+      defaultSubTilesStyle,
+      horizontalSpacing,
+    );
   }
 }

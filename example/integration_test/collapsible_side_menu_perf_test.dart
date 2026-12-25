@@ -76,9 +76,11 @@ class _FrameReport {
 
   int get frameCount => timings.length;
 
-  List<double> get _builds => timings.map((e) => e.buildDuration.inMicroseconds / 1000).toList();
+  List<double> get _builds =>
+      timings.map((e) => e.buildDuration.inMicroseconds / 1000).toList();
 
-  List<double> get _rasters => timings.map((e) => e.rasterDuration.inMicroseconds / 1000).toList();
+  List<double> get _rasters =>
+      timings.map((e) => e.rasterDuration.inMicroseconds / 1000).toList();
 
   double _avg(List<double> values) {
     if (values.isEmpty) return 0;
@@ -90,7 +92,10 @@ class _FrameReport {
 
     final sorted = [...values]..sort();
 
-    final index = ((percentile / 100) * (sorted.length - 1)).round().clamp(0, sorted.length - 1);
+    final index = ((percentile / 100) * (sorted.length - 1)).round().clamp(
+      0,
+      sorted.length - 1,
+    );
 
     return sorted[index];
   }
@@ -105,7 +110,8 @@ class _FrameReport {
 
   int get jankyFrames {
     return timings.where((t) {
-      final totalMs = (t.buildDuration + t.rasterDuration).inMicroseconds / 1000;
+      final totalMs =
+          (t.buildDuration + t.rasterDuration).inMicroseconds / 1000;
 
       return totalMs > _k60fpsFrameBudgetMs;
     }).length;
@@ -124,12 +130,17 @@ class _FrameReport {
     debugPrint('avg raster : ${avgRasterMs.toStringAsFixed(2)} ms');
     debugPrint('p90 build  : ${p90BuildMs.toStringAsFixed(2)} ms');
     debugPrint('p99 build  : ${p99BuildMs.toStringAsFixed(2)} ms');
-    debugPrint('janky      : $jankyFrames (${(jankRatio * 100).toStringAsFixed(1)}%)');
+    debugPrint(
+      'janky      : $jankyFrames (${(jankRatio * 100).toStringAsFixed(1)}%)',
+    );
   }
 }
 
 //  ── PERF MEASUREMENT ────────────────────────────────────────────────────
-Future<_FrameReport> _measurePerf({required String label, required Future<void> Function() action}) async {
+Future<_FrameReport> _measurePerf({
+  required String label,
+  required Future<void> Function() action,
+}) async {
   final timings = <FrameTiming>[];
 
   void callback(List<FrameTiming> t) {
@@ -169,7 +180,14 @@ Widget _app(Widget menu) {
 //  ── TEST DATA ────────────────────────────────────────────────────
 
 List<SideMenuItem> _flatItems(int count) {
-  return List.generate(count, (i) => TileData(title: 'Item $i', leading: const Icon(Icons.circle_outlined), onTap: () {}));
+  return List.generate(
+    count,
+    (i) => TileData(
+      title: 'Item $i',
+      leading: const Icon(Icons.circle_outlined),
+      onTap: () {},
+    ),
+  );
 }
 
 List<SideMenuItem> _nestedItems({required int roots, required int subs}) {
@@ -178,18 +196,33 @@ List<SideMenuItem> _nestedItems({required int roots, required int subs}) {
     (i) => TileData(
       title: 'Root $i',
       leading: const Icon(Icons.folder_outlined),
-      subTiles: List.generate(subs, (j) => SubTileData(title: 'Sub $i-$j', onTap: () {})),
+      subTiles: List.generate(
+        subs,
+        (j) => SubTileData(title: 'Sub $i-$j', onTap: () {}),
+      ),
     ),
   );
 }
 
-List<SideMenuItem> _deeplyNestedItems({required int roots, required int depth}) {
+List<SideMenuItem> _deeplyNestedItems({
+  required int roots,
+  required int depth,
+}) {
   SubTileData makeTree(int d, String prefix) {
     if (d == 0) return SubTileData(title: '$prefix-leaf', onTap: () {});
-    return SubTileData(title: '$prefix-d$d', subTiles: [makeTree(d - 1, '$prefix-a'), makeTree(d - 1, '$prefix-b')]);
+    return SubTileData(
+      title: '$prefix-d$d',
+      subTiles: [makeTree(d - 1, '$prefix-a'), makeTree(d - 1, '$prefix-b')],
+    );
   }
 
-  return List.generate(roots, (i) => TileData(title: 'Root $i', subTiles: [makeTree(depth, 'r$i-a'), makeTree(depth, 'r$i-b')]));
+  return List.generate(
+    roots,
+    (i) => TileData(
+      title: 'Root $i',
+      subTiles: [makeTree(depth, 'r$i-a'), makeTree(depth, 'r$i-b')],
+    ),
+  );
 }
 
 //  ── COMMON ASSERTIONS ────────────────────────────────────────────────────
@@ -197,7 +230,10 @@ List<SideMenuItem> _deeplyNestedItems({required int roots, required int depth}) 
 void _expectInteractionPerf(_FrameReport report) {
   expect(report.avgBuildMs, lessThan(_kInteractionAvgMs));
 
-  expect(report.p99BuildMs, lessThan(Platform.isLinux ? 150 : _kInteractionP99Ms));
+  expect(
+    report.p99BuildMs,
+    lessThan(Platform.isLinux ? 150 : _kInteractionP99Ms),
+  );
 
   expect(report.jankRatio, lessThan(0.10));
 }
@@ -222,21 +258,39 @@ void main() {
       final report = await _measurePerf(
         label: 'initial render 50',
         action: () async {
-          await tester.pumpWidget(_app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _flatItems(50))));
+          await tester.pumpWidget(
+            _app(
+              CollapsibleSideMenu(
+                defaultBehaviour: MenuBehaviour.open,
+                hasToggleButton: false,
+                items: _flatItems(50),
+              ),
+            ),
+          );
 
           await tester.pumpAndSettle();
         },
       );
 
-      expect(report.avgBuildMs, lessThan(_kInitialRenderAvgMs), reason: 'avg frame too slow');
+      expect(
+        report.avgBuildMs,
+        lessThan(_kInitialRenderAvgMs),
+        reason: 'avg frame too slow',
+      );
 
-      expect(report.p99BuildMs, lessThan(_kInitialRenderP99Ms), reason: 'p99 frame too slow');
+      expect(
+        report.p99BuildMs,
+        lessThan(_kInitialRenderP99Ms),
+        reason: 'p99 frame too slow',
+      );
     });
   });
 
   // ── 2. Open / collapse animation ────────────────────────────────────────
   group('Perf — Animation', () {
-    testWidgets('animation frames stay within budget (30 items)', (tester) async {
+    testWidgets('animation frames stay within budget (30 items)', (
+      tester,
+    ) async {
       final controller = SideMenuController();
 
       await tester.pumpWidget(
@@ -277,14 +331,26 @@ void main() {
   // ── 3. Scroll performance ────────────────────────────────────────────────
   group('Perf — Scroll', () {
     testWidgets('scrolling through 100 items is smooth', (tester) async {
-      await tester.pumpWidget(_app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _flatItems(100))));
+      await tester.pumpWidget(
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _flatItems(100),
+          ),
+        ),
+      );
 
       await tester.pumpAndSettle();
 
       final report = await _measurePerf(
         label: 'scroll 100',
         action: () async {
-          await tester.fling(find.byType(ListView), const Offset(0, -1200), 3500);
+          await tester.fling(
+            find.byType(ListView),
+            const Offset(0, -1200),
+            3500,
+          );
 
           for (int i = 0; i < 40; i++) {
             await tester.pump(const Duration(milliseconds: 16));
@@ -307,15 +373,31 @@ void main() {
         ..._flatItems(20),
       ];
 
-      await tester.pumpWidget(_app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: mixedItems)));
+      await tester.pumpWidget(
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: mixedItems,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       final report = await _measurePerf(
         label: 'scroll mixed item types',
         action: () async {
-          await tester.fling(find.byType(ListView), const Offset(0, -1200), 4000);
+          await tester.fling(
+            find.byType(ListView),
+            const Offset(0, -1200),
+            4000,
+          );
           await tester.pumpAndSettle();
-          await tester.fling(find.byType(ListView), const Offset(0, 1200), 4000);
+          await tester.fling(
+            find.byType(ListView),
+            const Offset(0, 1200),
+            4000,
+          );
           await tester.pumpAndSettle();
         },
       );
@@ -328,7 +410,13 @@ void main() {
   group('Perf — Expand/collapse', () {
     testWidgets('expand node', (tester) async {
       await tester.pumpWidget(
-        _app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _nestedItems(roots: 20, subs: 5))),
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _nestedItems(roots: 20, subs: 5),
+          ),
+        ),
       );
 
       await tester.pumpAndSettle();
@@ -348,9 +436,17 @@ void main() {
       _expectInteractionPerf(report);
     });
 
-    testWidgets('expanding multiple nodes sequentially stays within budget', (tester) async {
+    testWidgets('expanding multiple nodes sequentially stays within budget', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        _app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _nestedItems(roots: 10, subs: 5))),
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _nestedItems(roots: 10, subs: 5),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -371,7 +467,13 @@ void main() {
 
     testWidgets('collapsing an expanded node is fast', (tester) async {
       await tester.pumpWidget(
-        _app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _nestedItems(roots: 10, subs: 5))),
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _nestedItems(roots: 10, subs: 5),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -390,9 +492,17 @@ void main() {
       _expectInteractionPerf(report);
     });
 
-    testWidgets('deeply nested expand (depth 3) stays within budget', (tester) async {
+    testWidgets('deeply nested expand (depth 3) stays within budget', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        _app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _deeplyNestedItems(roots: 5, depth: 3))),
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _deeplyNestedItems(roots: 5, depth: 3),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -433,7 +543,13 @@ void main() {
       final report = await _measurePerf(
         label: 'rapid selection across 5 tiles',
         action: () async {
-          for (final title in ['Item 0', 'Item 5', 'Item 10', 'Item 15', 'Item 20']) {
+          for (final title in [
+            'Item 0',
+            'Item 5',
+            'Item 10',
+            'Item 15',
+            'Item 20',
+          ]) {
             final finder = find.text(title);
             await tester.ensureVisible(finder);
             await tester.tap(finder);
@@ -461,7 +577,11 @@ void main() {
               children: [
                 ValueListenableBuilder<List<SideMenuItem>>(
                   valueListenable: notifier,
-                  builder: (_, items, _) => CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: items),
+                  builder: (_, items, _) => CollapsibleSideMenu(
+                    defaultBehaviour: MenuBehaviour.open,
+                    hasToggleButton: false,
+                    items: items,
+                  ),
                 ),
                 const Expanded(child: SizedBox.shrink()),
               ],
@@ -493,7 +613,13 @@ void main() {
   group('Perf — Repaint isolation', () {
     testWidgets('large list expansion cost', (tester) async {
       await tester.pumpWidget(
-        _app(CollapsibleSideMenu(defaultBehaviour: MenuBehaviour.open, hasToggleButton: false, items: _nestedItems(roots: 100, subs: 5))),
+        _app(
+          CollapsibleSideMenu(
+            defaultBehaviour: MenuBehaviour.open,
+            hasToggleButton: false,
+            items: _nestedItems(roots: 100, subs: 5),
+          ),
+        ),
       );
 
       await tester.pumpAndSettle();

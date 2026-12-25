@@ -55,7 +55,7 @@ class SideMenuController {
   ValueChanged<bool>? onCollapsedChanged;
 
   /// Called internally by [CollapsibleSideMenu], not meant for public use.
-  @protected
+  @internal
   void attach({required VoidCallback open, required VoidCallback close, required VoidCallback toggle}) {
     _open = open;
     _close = close;
@@ -218,7 +218,6 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
   Timer? _resizeDebounce;
   bool _isWidthInitialized = false, _derivedValuesInitialized = false;
 
-  /// 
   void _onSelect(int rootIndex, List<int> path) {
     _selection.value = _SelectionState(index: rootIndex, path: path);
     widget.onIndexChanged?.call(rootIndex);
@@ -453,7 +452,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
     return replacement;
   }
 
-  @protected
+  @internal
   @override
   void initState() {
     super.initState();
@@ -463,7 +462,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
     _items = widget.items;
   }
 
-  @protected
+  @internal
   @override
   void didChangeDependencies() {
     _recomputeDerivedValues();
@@ -491,7 +490,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
     super.didChangeDependencies();
   }
 
-  @protected
+  @internal
   @override
   void didUpdateWidget(covariant CollapsibleSideMenu oldWidget) {
     final width = MediaQuery.widthOf(context);
@@ -504,7 +503,8 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
       if (oldWidget.menuStyle?.boxShadow != widget.menuStyle?.boxShadow) _setDecoration();
     }
     // set controller
-    if (oldWidget.controller != widget.controller) {
+    // if (oldWidget.controller != widget.controller) {
+    if (identical(oldWidget.controller, widget.controller)) {
       oldWidget.controller?._detach(); // detach old, whether swapped or removed
       if (widget.controller != null) _attachController(widget.controller!);
     }
@@ -516,7 +516,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
     super.didUpdateWidget(oldWidget);
   }
 
-  @protected
+  @internal
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasMaterial(context));
@@ -531,7 +531,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
     return child;
   }
 
-  @protected
+  @internal
   @override
   void dispose() {
     widget.controller?._detach();
@@ -543,6 +543,7 @@ class CollapsibleSideMenuState extends State<CollapsibleSideMenu> with SideMenuS
   }
 
   // coverage:ignore-start
+  @internal
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);

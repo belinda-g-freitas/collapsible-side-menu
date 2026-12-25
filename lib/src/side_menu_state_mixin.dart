@@ -1,11 +1,11 @@
-import 'package:flutter/widgets.dart' show protected;
+import 'package:flutter/foundation.dart' show internal;
 
 import 'enums/auto_open_from.dart';
 import 'enums/device_screen_type.dart';
 import 'enums/menu_behaviour.dart';
 
 mixin SideMenuStateMixin {
-  @protected
+  @internal
   bool openMenuState({required MenuBehaviour behaviour, required AutoOpenFrom from, required double deviceWidth}) {
     return switch (behaviour) {
       .open => true,

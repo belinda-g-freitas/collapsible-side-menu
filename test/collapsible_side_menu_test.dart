@@ -91,17 +91,17 @@ void _modelTests() {
   });
 
   group('SubTileData', () {
-    test('default subTiles is empty', () => expect(SubTileData(title: 'S').subTiles, isEmpty));
+    test('default subTiles is empty', () => expect(const SubTileData(title: 'S').subTiles, isEmpty));
 
     test('copyWith preserves other fields', () {
-      final sub = SubTileData(title: 'A', leading: const CircleAvatar());
+      final sub = const SubTileData(title: 'A', leading: CircleAvatar());
       final copy = sub.copyWith(leading: const SizedBox.square(dimension: 40));
       expect(copy.title, 'A');
     });
 
     test('equality', () {
-      expect(SubTileData(title: 'X'), equals(SubTileData(title: 'X')));
-      expect(SubTileData(title: 'X'), isNot(equals(SubTileData(title: 'Y'))));
+      expect(const SubTileData(title: 'X'), equals(const SubTileData(title: 'X')));
+      expect(const SubTileData(title: 'X'), isNot(equals(const SubTileData(title: 'Y'))));
     });
 
     test('resolveWith: own nullable fields take precedence over fallback', () {
@@ -138,11 +138,11 @@ void _modelTests() {
 
   group('CustomMenuChild', () {
     test('default childFlex is 1', () {
-      expect(CustomMenuChild(child: const SizedBox()).childFlex, 1);
+      expect(const CustomMenuChild(child: SizedBox()).childFlex, 1);
     });
 
     test('default position is aboveItems', () {
-      expect(CustomMenuChild(child: const SizedBox()).childPosition, CustomChildPosition.aboveItems);
+      expect(const CustomMenuChild(child: SizedBox()).childPosition, CustomChildPosition.aboveItems);
     });
 
     test('equality', () {
@@ -643,7 +643,7 @@ void _widgetTests() {
     testWidgets('sub-tiles are hidden when parent tile is not expanded', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
             items: [
@@ -662,7 +662,7 @@ void _widgetTests() {
     testWidgets('tapping a tile with sub-tiles expands sub-tiles', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
             items: [
@@ -684,7 +684,7 @@ void _widgetTests() {
     testWidgets('tapping expanded tile collapses sub-tiles', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
             items: [
@@ -734,7 +734,7 @@ void _widgetTests() {
     testWidgets('nested sub-tiles (depth 2) render correctly', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
             items: [
@@ -810,11 +810,11 @@ void _widgetTests() {
     testWidgets('custom child aboveItems renders before tiles', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
-            items: [const TileData(title: 'Tile')],
-            customMenuChild: CustomMenuChild(child: const Text('TopWidget'), childPosition: CustomChildPosition.aboveItems),
+            items: [TileData(title: 'Tile')],
+            customMenuChild: CustomMenuChild(child: Text('TopWidget'), childPosition: CustomChildPosition.aboveItems),
           ),
         ),
       );
@@ -829,11 +829,11 @@ void _widgetTests() {
     testWidgets('custom child belowItems renders after tiles', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.open,
             hasToggleButton: false,
-            items: [const TileData(title: 'Tile')],
-            customMenuChild: CustomMenuChild(child: const Text('BottomWidget'), childPosition: CustomChildPosition.belowItems),
+            items: [TileData(title: 'Tile')],
+            customMenuChild: CustomMenuChild(child: Text('BottomWidget'), childPosition: CustomChildPosition.belowItems),
           ),
         ),
       );
@@ -858,13 +858,13 @@ void _widgetTests() {
     testWidgets('tapping collapsed parent tile opens popup menu', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.collapse,
             hasToggleButton: false,
             items: [
               TileData(
                 title: 'Parent',
-                leading: const Icon(Icons.home),
+                leading: Icon(Icons.home),
                 subTiles: [
                   SubTileData(title: 'Child 1'),
                   SubTileData(title: 'Child 2'),
@@ -924,13 +924,13 @@ void _widgetTests() {
     testWidgets('collapsed nested submenu popup renders correctly', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.collapse,
             hasToggleButton: false,
             items: [
               TileData(
                 title: 'Root',
-                leading: const Icon(Icons.menu),
+                leading: Icon(Icons.menu),
                 subTiles: [
                   SubTileData(
                     title: 'Level 1',
@@ -982,13 +982,13 @@ void _widgetTests() {
     testWidgets('collapsed menu popup closes after submenu click', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CollapsibleSideMenu(
+          const CollapsibleSideMenu(
             defaultBehaviour: MenuBehaviour.collapse,
             hasToggleButton: false,
             items: [
               TileData(
                 title: 'Parent',
-                leading: const Icon(Icons.folder),
+                leading: Icon(Icons.folder),
                 subTiles: [SubTileData(title: 'Open')],
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/data/side_menu_item.dart';
 
 class SideMenuTitle extends StatelessWidget {
@@ -14,7 +15,13 @@ class SideMenuTitle extends StatelessWidget {
       padding: data.padding ?? .zero,
       child: DefaultTextStyle.merge(
         style: TextStyle(color: color, fontSize: defaultStyle?.fontSize, fontWeight: defaultStyle?.fontWeight),
-        child: Text(data.title, style: data.titleStyle, maxLines: 1, textAlign: data.textAlign, overflow: data.titleStyle?.overflow ?? .ellipsis),
+        child: Text(
+          data.title,
+          style: data.titleStyle,
+          maxLines: 1,
+          textAlign: data.textAlign,
+          overflow: data.titleStyle?.overflow ?? .ellipsis,
+        ),
       ),
     );
   }

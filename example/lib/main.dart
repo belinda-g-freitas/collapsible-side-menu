@@ -24,16 +24,27 @@ void main() {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
-  ThemeData _themeData({required Color color, Brightness brightness = .light, required Color scaffoldBackgroundColor}) {
+  ThemeData _themeData({
+    required Color color,
+    Brightness brightness = .light,
+    required Color scaffoldBackgroundColor,
+  }) {
     return ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: color, brightness: brightness),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: color,
+        brightness: brightness,
+      ),
       brightness: brightness,
       scaffoldBackgroundColor: scaffoldBackgroundColor,
       menuTheme: MenuThemeData(
         style: MenuStyle(shape: .all(roundedBorder)),
-        submenuIcon: .all(const Icon(Icons.arrow_forward_ios_rounded, size: 12)),
+        submenuIcon: .all(
+          const Icon(Icons.arrow_forward_ios_rounded, size: 12),
+        ),
       ),
-      menuButtonTheme: MenuButtonThemeData(style: ButtonStyle(shape: .all(roundedBorder))),
+      menuButtonTheme: MenuButtonThemeData(
+        style: ButtonStyle(shape: .all(roundedBorder)),
+      ),
       badgeTheme: const BadgeThemeData(
         textStyle: TextStyle(fontSize: 9, color: Colors.white),
         textColor: Colors.white,
@@ -54,8 +65,15 @@ class MainApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               title: 'Collapsible Menu Example',
               themeMode: mode,
-              theme: _themeData(color: appColor, scaffoldBackgroundColor: const Color(0xff_f3f3f9)),
-              darkTheme: _themeData(color: appColor, brightness: .dark, scaffoldBackgroundColor: const Color(0xff_1a1d21)),
+              theme: _themeData(
+                color: appColor,
+                scaffoldBackgroundColor: const Color(0xff_f3f3f9),
+              ),
+              darkTheme: _themeData(
+                color: appColor,
+                brightness: .dark,
+                scaffoldBackgroundColor: const Color(0xff_1a1d21),
+              ),
               home: MediaQuery.withNoTextScaling(child: const ExampleScreen()),
             );
           },
@@ -100,14 +118,20 @@ class _ExampleScreenState extends State<ExampleScreen> {
             defaultIndex: 3,
             defaultBehaviour: .open,
             menuStyle: SideMenuStyle(textDirection: .ltr),
-            toggleButtonStyle: const ToggleButtonStyle(topPosition: 55, iconSize: 16),
+            toggleButtonStyle: const ToggleButtonStyle(
+              topPosition: 55,
+              iconSize: 16,
+            ),
             header: (_, isOpen) {
               return Column(
                 crossAxisAlignment: .start,
                 children: [
                   SideMenuHeader(
                     isOpen: isOpen,
-                    leading: const CircleAvatar(radius: 22, child: FlutterLogo()),
+                    leading: const CircleAvatar(
+                      radius: 22,
+                      child: FlutterLogo(),
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.cyan,
                       borderRadius: borderRadius,
@@ -140,7 +164,10 @@ class _ExampleScreenState extends State<ExampleScreen> {
                 crossAxisAlignment: .start,
                 children: [
                   const Divider(thickness: .5),
-                  Text('v1.0.1+1', style: TextStyle(fontSize: isOpen ? 12 : 10)),
+                  Text(
+                    'v1.0.1+1',
+                    style: TextStyle(fontSize: isOpen ? 12 : 10),
+                  ),
                 ],
               );
             },
@@ -151,14 +178,24 @@ class _ExampleScreenState extends State<ExampleScreen> {
                 builder: (ctx) {
                   return GestureDetector(
                     child: Container(
-                      decoration: BoxDecoration(borderRadius: borderRadius, border: Border.all(width: .5)),
+                      decoration: BoxDecoration(
+                        borderRadius: borderRadius,
+                        border: Border.all(width: .5),
+                      ),
                       padding: const EdgeInsets.all(10),
-                      child: const Text('This is a LTR menu', overflow: .ellipsis),
+                      child: const Text(
+                        'This is a LTR menu',
+                        overflow: .ellipsis,
+                      ),
                     ),
                     onTap: () => ScaffoldMessenger.of(context)
                       ..removeCurrentSnackBar()
                       ..showSnackBar(
-                        SnackBar(content: Text('Menu width is: ${CollapsibleSideMenu.maybeOf(ctx)?.widget.maxWidth}')),
+                        SnackBar(
+                          content: Text(
+                            'Menu max width is: ${CollapsibleSideMenu.maybeOf(ctx)?.widget.maxWidth}',
+                          ),
+                        ),
                       ),
                   );
                 },
@@ -170,8 +207,8 @@ class _ExampleScreenState extends State<ExampleScreen> {
                 leading: const Icon(Icons.person_outline, size: 18),
                 selectedLeading: const Icon(Icons.person, size: 18),
                 subTiles: [
-                  SubTileData(title: 'Customers'),
-                  SubTileData(
+                  const SubTileData(title: 'Customers'),
+                  const SubTileData(
                     title: 'Employees',
                     subTiles: [
                       SubTileData(title: 'Drivers'),
@@ -185,31 +222,48 @@ class _ExampleScreenState extends State<ExampleScreen> {
                     subTiles: [
                       SubTileData(
                         onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sudo')));
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(const SnackBar(content: Text('Sudo')));
                         },
                         title: 'Sudo',
                         leading: const Icon(Icons.shield, size: 18),
                       ),
-                      SubTileData(title: 'Super-admins'),
-                      SubTileData(title: 'Admins'),
+                      const SubTileData(title: 'Super-admins'),
+                      const SubTileData(title: 'Admins'),
                     ],
                   ),
-                  SubTileData(title: 'Salaries', trailing: const Icon(Icons.attach_money, size: 18)),
+                  const SubTileData(
+                    title: 'Salaries',
+                    trailing: Icon(Icons.attach_money, size: 18),
+                  ),
                 ],
               ),
               //
               const DividerData(),
               const TitleData(title: 'OTHERS'),
-              const TileData(title: 'Vehicle', leading: Icon(Icons.car_rental, size: 18)),
+              const TileData(
+                title: 'Vehicle',
+                leading: Icon(Icons.car_rental, size: 18),
+              ),
               TileData(
                 onTap: () {},
                 title: 'Conversations',
                 leading: const Icon(Icons.chat_bubble_outline, size: 18),
                 selectedLeading: const Icon(Icons.chat_bubble, size: 18),
                 // use whatever badge package ou UI you want by wrapping tile with it
-                badgeBuilder: (tile) => Badge.count(count: 100, maxCount: 9, offset: const Offset(-2, -4), child: tile),
+                badgeBuilder: (tile) => Badge.count(
+                  count: 100,
+                  maxCount: 9,
+                  offset: const Offset(-2, -4),
+                  child: tile,
+                ),
               ),
-              const TileData(title: 'Labels', leading: Icon(Icons.label_outline), selectedLeading: Icon(Icons.label)),
+              const TileData(
+                title: 'Labels',
+                leading: Icon(Icons.label_outline),
+                selectedLeading: Icon(Icons.label),
+              ),
               TileData(
                 onTap: () => showAdaptiveAboutDialog(context: context),
                 tooltip: 'About app',
@@ -238,9 +292,14 @@ class _ExampleScreenState extends State<ExampleScreen> {
                   spacing: 15,
                   children: [
                     SegmentedButton<ThemeMode>(
-                      segments: ThemeMode.values.map((e) => ButtonSegment(value: e, label: Text(e.name))).toList(),
+                      segments: ThemeMode.values
+                          .map(
+                            (e) => ButtonSegment(value: e, label: Text(e.name)),
+                          )
+                          .toList(),
                       selected: {themeModeNotifier.value},
-                      onSelectionChanged: (value) => setState(() => themeModeNotifier.value = value.first),
+                      onSelectionChanged: (value) =>
+                          setState(() => themeModeNotifier.value = value.first),
                     ),
                     Wrap(
                       runSpacing: 5,
@@ -255,11 +314,15 @@ class _ExampleScreenState extends State<ExampleScreen> {
                             height: 30,
                             width: 30,
                             margin: const .all(3.5),
-                            decoration: BoxDecoration(color: color, borderRadius: borderRadius),
+                            decoration: BoxDecoration(
+                              color: color,
+                              borderRadius: borderRadius,
+                            ),
                           );
 
                           return GestureDetector(
-                            onTap: () => setState(() => appColorNotifier.value = color),
+                            onTap: () =>
+                                setState(() => appColorNotifier.value = color),
                             child: isActive
                                 ? DecoratedBox(
                                     decoration: BoxDecoration(
@@ -285,7 +348,10 @@ class _ExampleScreenState extends State<ExampleScreen> {
             hasToggleButton: false,
             defaultIndex: 1,
             duration: const Duration(milliseconds: 350),
-            menuStyle: SideMenuStyle(textDirection: .rtl, backgroundColor: ColorScheme.of(context).onPrimaryFixed),
+            menuStyle: SideMenuStyle(
+              textDirection: .rtl,
+              backgroundColor: ColorScheme.of(context).onPrimaryFixed,
+            ),
             customMenuChild: CustomMenuChild(
               childFlex: 0,
               childPosition: .aboveItems,
@@ -293,12 +359,16 @@ class _ExampleScreenState extends State<ExampleScreen> {
                 mainAxisAlignment: .end,
                 children: [
                   ListTile(
-                    leading: _isCollapsed == true ? const CircleAvatar(radius: 18, child: Text('RTL')) : null,
+                    leading: _isCollapsed == true
+                        ? const CircleAvatar(radius: 18, child: Text('RTL'))
+                        : null,
                     title: _isCollapsed == true
                         ? null
                         : Text(
                             'This is a RTL menu',
-                            style: TextStyle(color: ColorScheme.of(context).primaryFixed),
+                            style: TextStyle(
+                              color: ColorScheme.of(context).primaryFixed,
+                            ),
                             overflow: .ellipsis,
                           ),
                     contentPadding: const EdgeInsets.all(5),
@@ -307,7 +377,8 @@ class _ExampleScreenState extends State<ExampleScreen> {
                 ],
               ),
             ),
-            footer: (_, _) => const Center(child: FlutterLogo(style: .stacked, size: 40)),
+            footer: (_, _) =>
+                const Center(child: FlutterLogo(style: .stacked, size: 40)),
             items: [
               TileData(onTap: () => _controller.toggle(), title: 'Toggle menu'),
               const TileData(title: 'Example 2'),
@@ -393,7 +464,9 @@ class ColorSchemePreview extends StatelessWidget {
         itemCount: colors.entries.length,
         itemBuilder: (_, i) {
           final e = colors.entries.elementAt(i);
-          final color = ThemeData.estimateBrightnessForColor(e.value) == .dark ? Colors.white : Colors.black;
+          final color = ThemeData.estimateBrightnessForColor(e.value) == .dark
+              ? Colors.white
+              : Colors.black;
 
           return Container(
             margin: const .only(bottom: 8),
@@ -415,7 +488,11 @@ class ColorSchemePreview extends StatelessWidget {
                 Flexible(
                   child: Text(
                     '#${e.value.toARGB32().toRadixString(16).substring(2).toUpperCase()}',
-                    style: TextStyle(color: color, fontSize: 12, fontFamily: 'monospace'),
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 12,
+                      fontFamily: 'monospace',
+                    ),
                   ),
                 ),
               ],

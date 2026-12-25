@@ -2,30 +2,21 @@ import 'package:material_ui/material_ui.dart' show Color, IconData;
 
 import '../../utils/menu_constants.dart';
 
-class ToggleButtonStyle {
-  const ToggleButtonStyle({
-    this.iconColor,
-    this.topPosition = 20,
-    this.opacity = 0.7,
-    this.iconSize = 20,
-    this.openedIcon = MenuConstants.toggleButtonIcon,
-    this.backgroundColor,
-  }) : assert(topPosition >= 0.0),
-       assert(opacity >= 0.0),
-       assert(iconSize >= 0.0);
-
-  final Color? iconColor;
-  final double topPosition;
-  final double opacity;
-  final double iconSize;
+class const ToggleButtonStyle({
+  final Color? iconColor,
+  final double topPosition = 20,
+  final double opacity = 0.7,
+  final double iconSize = 20,
+  final Color? backgroundColor,
 
   /// Icon to be shown when the menu is open. It will rotate depending on menu state,
   /// so if you want to use a custom icon, make sure it looks good in both states (open and closed).
   ///
   /// If you want your button to support RTL, don't forget to add a [IconData] with `matchTextDirection` set to true,
   /// else you'll have to manage icon rotation yourself
-  final IconData openedIcon;
-  final Color? backgroundColor;
+  final IconData openedIcon = MenuConstants.toggleButtonIcon,
+}) {
+  this : assert(topPosition >= 0.0), assert(opacity >= 0.0), assert(iconSize >= 0.0);
 
   ToggleButtonStyle copyWith({
     Color? iconColor,
@@ -58,12 +49,5 @@ class ToggleButtonStyle {
   }
 
   @override
-  int get hashCode {
-    return iconColor.hashCode ^
-        topPosition.hashCode ^
-        opacity.hashCode ^
-        iconSize.hashCode ^
-        openedIcon.hashCode ^
-        backgroundColor.hashCode;
-  }
+  int get hashCode => Object.hash(iconColor, topPosition, opacity, iconSize, openedIcon, backgroundColor);
 }
